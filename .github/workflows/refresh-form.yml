@@ -1,0 +1,13 @@
+name: Refresh form
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [catalog.json, .github/workflows/customize.yml]
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          EV: ${{ toJSON(github.event) }}
+        run: echo "event=$GITHUB_EVENT_NAME actor=$GITHUB_ACTOR sha=$GITHUB_SHA"

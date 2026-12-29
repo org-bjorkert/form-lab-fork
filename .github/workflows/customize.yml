@@ -1,0 +1,11 @@
+name: Plain form
+on:
+  workflow_dispatch:
+    inputs:
+      a: {type: boolean, default: false, description: "Box A"}
+      b: {type: boolean, default: false, description: "Box B"}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo '${{ toJSON(inputs) }}'
