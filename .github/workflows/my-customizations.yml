@@ -1,0 +1,17 @@
+name: My customizations
+on:
+  workflow_dispatch:
+    inputs:
+      a: {type: boolean, default: true, description: "Box A"}
+      b: {type: boolean, default: false, description: "Box B"}
+      form_choice:
+        type: choice
+        description: "Installed when this form was made"
+        default: "g1 A on main"
+        options: ["g1 A on main"]
+      form_text: {type: string, default: "g1 A on main", description: "Same as text"}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo '${{ toJSON(inputs) }}'
