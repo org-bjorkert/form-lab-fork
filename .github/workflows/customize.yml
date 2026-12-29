@@ -4,6 +4,7 @@ on:
     inputs:
       a: {type: boolean, default: false, description: "Box A"}
       b: {type: boolean, default: false, description: "Box B"}
+      c: {type: boolean, default: false, description: "Box C"}
 jobs:
   run:
     runs-on: ubuntu-latest
